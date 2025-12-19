@@ -18,24 +18,27 @@ It supports role-based access, immutable ledger entries, and prevents duplicate 
 - dotenv for environment variables
 
 ## Folder Structure
+
 ledger-system/
-├─ src/
-│ ├─ config/
-│ │ └─ db.js
-│ ├─ models/
-│ │ └─ ledger.model.js
-│ ├─ controllers/
-│ │ └─ ledger.controller.js
-│ ├─ routes/
-│ │ └─ ledger.routes.js
-│ ├─ middleware/
-│ │ ├─ auth.middleware.js
-│ │ └─ error.middleware.js
-│ ├─ app.js
-│ └─ server.js
-├─ .env
-├─ package.json
-└─ README.md
+ ├─ src/
+ │   ├─ config/
+ │   │   └─ db.js            # MongoDB connection setup
+ │   ├─ models/
+ │   │   └─ ledger.model.js  # Ledger schema & immutability rules
+ │   ├─ controllers/
+ │   │   └─ ledger.controller.js  # API logic for ledger (create/read)
+ │   ├─ routes/
+ │   │   └─ ledger.routes.js      # Routes mapping URL -> Controller
+ │   ├─ middleware/
+ │   │   ├─ auth.middleware.js    # Role-based access control (Admin/Viewer)
+ │   │   └─ error.middleware.js   # Error handling middleware
+ │   ├─ app.js                     # Express app setup & middleware
+ │   └─ server.js                  # Server start + DB connection
+ ├─ .env                           # Environment variables (PORT, MONGO_URI)
+ ├─ .gitignore                     # Ignore node_modules & .env
+ ├─ package.json                   # Node.js project metadata & dependencies
+ └─ README.md                      # Project documentation
+
 
 
 ## Setup & Installation
